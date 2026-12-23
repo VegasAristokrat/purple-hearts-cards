@@ -43,7 +43,7 @@ erst dann, wenn die Karte tatsächlich gezeichnet wird (4 MiB VRAM pro gesehene 
 ```
 
 Voraussetzungen: JDK 21 und die aufgelösten NeoForge-21.1.265-Client-Libraries
-(`MC_LIBS`, Standard `/opt/data/cache/scratch/mcclient/libraries`; enthält
+(`MC_LIBS`, Standard `/opt/data/mc-dev/neoforge-21.1.265-client-libs`; enthält
 `client-1.21.1-20240808.144430-srg.jar`, `neoforge-21.1.265-client.jar`,
 `sponge-mixin` und die Mojang-Bibliotheken). Kein Gradle nötig; kompiliert direkt
 gegen die offiziellen Mappings (die Runtime-Jars nutzen Mojang-Namen).
