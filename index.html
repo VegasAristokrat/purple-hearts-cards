@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Purple Hearts Sammelkarten – Serie I: Die Gründerzeit. 16 Karten über Spieler, Bauwerke, Ereignisse und Geschichten.">
+  <meta name="theme-color" content="#0b0713">
+  <title>Purple Hearts · Sammelkarten</title>
+  <link rel="icon" type="image/png" href="icon.png">
+  <style>
+@font-face {
+  font-family: 'Silkscreen';
+  src: url('assets/fonts/Silkscreen-Regular.ttf') format('truetype');
+  font-style: normal; font-weight: 400; font-display: swap;
+}
+@font-face {
+  font-family: 'Silkscreen';
+  src: url('assets/fonts/Silkscreen-Bold.ttf') format('truetype');
+  font-style: normal; font-weight: 700; font-display: swap;
+}
+:root {
+  --night: #0b0713;
+  --night-2: #130c20;
+  --panel: rgba(22, 14, 36, 0.86);
+  --panel-solid: #171024;
+  --line: rgba(201, 164, 255, 0.18);
+  --line-strong: rgba(201, 164, 255, 0.36);
+  --text: #f6f0ff;
+  --muted: #bfb1d4;
+  --muted-2: #9283aa;
+  --purple: #b777ff;
+  --purple-light: #e4c7ff;
+  --pink: #ff92ef;
+  --lavender: #d9bbff;
+  --mint: #8cf0cf;
+  --amber: #ffb35e;
+  --gold: #e8c46a;
+  --ink: #1a0b2b;
+  --pixel: 'Silkscreen', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --sans: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { background: var(--night); scroll-behavior: smooth; }
+body {
+  margin: 0; min-height: 100vh; overflow-x: hidden;
+  color: var(--text); font-family: var(--sans); line-height: 1.6;
+  background:
+    radial-gradient(1000px 620px at 50% -16%, rgba(126, 67, 220, 0.34), transparent 66%),
+    radial-gradient(760px 500px at 96% 24%, rgba(236, 96, 214, 0.10), transparent 65%),
+    radial-gradient(700px 480px at 4% 40%, rgba(52, 169, 156, 0.08), transparent 65%),
+    linear-gradient(180deg, #0a0612 0%, #110a1c 42%, #0b0713 100%);
+}
+body.modal-open { overflow: hidden; }
+.sky { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.sky::before {
+  content: ""; position: absolute; inset: 0; opacity: 0.85;
+  background-image:
+    radial-gradient(1.6px 1.6px at 8% 14%, rgba(255,255,255,.85), transparent),
+    radial-gradient(1.2px 1.2px at 17% 34%, rgba(226,204,255,.7), transparent),
+    radial-gradient(1.8px 1.8px at 26% 9%, rgba(255,255,255,.72), transparent),
+    radial-gradient(1.2px 1.2px at 33% 24%, rgba(228,199,255,.55), transparent),
+    radial-gradient(1.4px 1.4px at 41% 12%, rgba(255,255,255,.65), transparent),
+    radial-gradient(1.2px 1.2px at 52% 29%, rgba(255,255,255,.5), transparent),
+    radial-gradient(1.8px 1.8px at 61% 8%, rgba(255,255,255,.8), transparent),
+    radial-gradient(1.2px 1.2px at 71% 22%, rgba(217,187,255,.66), transparent),
+    radial-gradient(1.5px 1.5px at 78% 5%, rgba(255,255,255,.75), transparent),
+    radial-gradient(1.2px 1.2px at 86% 30%, rgba(255,255,255,.48), transparent),
+    radial-gradient(1.8px 1.8px at 94% 13%, rgba(255,255,255,.72), transparent);
+}
+.page {
+  position: relative; z-index: 1;
+  width: min(1240px, 100%); margin: 0 auto;
+  padding: clamp(24px, 4vw, 44px) clamp(16px, 3vw, 28px) clamp(48px, 7vw, 80px);
+}
+/* Hero */
+.hero { text-align: center; padding: 0 4px 10px; }
+.platform {
+  display: inline-flex; align-items: center; gap: 10px;
+  color: var(--muted); font-family: var(--pixel); font-size: 0.64rem; letter-spacing: 0.04em;
+  padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px;
+  background: rgba(12, 7, 22, 0.56);
+}
+.platform .orb { width: 7px; height: 7px; border-radius: 1px; background: var(--mint); box-shadow: 0 0 10px rgba(140,240,207,.85); }
+.brand { display: flex; align-items: center; justify-content: center; gap: clamp(14px, 2.4vw, 22px); margin: clamp(16px, 2.4vw, 22px) 8px 8px; }
+.icon-frame {
+  flex: 0 0 auto; width: clamp(60px, 8vw, 82px); aspect-ratio: 1; padding: 7px;
+  border: 2px solid rgba(220, 187, 255, 0.46); border-radius: 14px;
+  background: linear-gradient(145deg, rgba(94, 52, 145, 0.45), rgba(23, 13, 38, 0.92));
+  box-shadow: 0 0 0 4px rgba(68, 38, 108, 0.32), 0 0 42px rgba(166, 95, 255, 0.36), inset 0 0 18px rgba(255,255,255,.07);
+}
+.icon-frame img { display: block; width: 100%; height: 100%; border-radius: 7px; image-rendering: pixelated; }
+h1 {
+  margin: 0; font-family: var(--pixel); font-weight: 700;
+  font-size: clamp(1.7rem, 4.6vw, 2.9rem); line-height: 1.02; letter-spacing: -0.03em; text-transform: uppercase;
+  background: linear-gradient(180deg, #fbf2ff 0%, #e7cbff 26%, #c18aff 58%, #9a58f2 86%, #7d3bd4 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 3px 0 rgba(30, 12, 54, 0.95)) drop-shadow(0 0 26px rgba(176, 103, 255, 0.38));
+}
+.tagline { max-width: 62ch; margin: 12px auto 0; color: var(--muted); font-size: clamp(0.96rem, 1.7vw, 1.04rem); }
+.tagline strong { color: var(--lavender); font-weight: 650; }
+.series-line {
+  display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 8px 18px;
+  margin-top: 16px; color: var(--purple-light); font-family: var(--pixel); font-size: 0.62rem; letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.series-line span { display: inline-flex; align-items: center; gap: 8px; }
+.series-line span + span::before { content: "✦"; color: var(--purple); font-size: 0.58rem; }
+.pixel-rule {
+  display: flex; align-items: center; justify-content: center; gap: 9px;
+  margin: 18px auto 16px; color: var(--purple); font-family: var(--pixel); font-size: 0.55rem;
+  letter-spacing: 0.2em; text-transform: uppercase;
+}
+.pixel-rule::before, .pixel-rule::after { content: ""; width: min(110px, 16vw); height: 1px; background: linear-gradient(90deg, transparent, rgba(183,119,255,.55)); }
+.pixel-rule::after { transform: scaleX(-1); }
+
+/* Filter */
+.filters {
+  border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px;
+  background: linear-gradient(180deg, rgba(30, 20, 49, 0.86), rgba(18, 11, 30, 0.9));
+  box-shadow: 0 18px 50px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.05);
+}
+.filter-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.filter-row + .filter-row { margin-top: 10px; padding-top: 10px; border-top: 1px dashed rgba(201,164,255,.14); }
+.filter-label { width: 92px; flex: 0 0 auto; color: var(--muted-2); font-family: var(--pixel); font-size: 0.56rem; letter-spacing: 0.08em; text-transform: uppercase; }
+.filter {
+  appearance: none; cursor: pointer; font: inherit; font-size: 0.84rem; color: var(--muted);
+  padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: rgba(12, 7, 22, 0.5);
+  display: inline-flex; align-items: center; gap: 7px; transition: border-color .15s, color .15s, background .15s;
+}
+.filter i { font-style: normal; font-family: var(--pixel); font-size: 0.55rem; color: var(--muted-2); }
+.filter:hover { border-color: var(--line-strong); color: var(--text); }
+.filter:focus-visible { outline: 2px solid var(--mint); outline-offset: 3px; }
+.filter.is-active { color: var(--ink); background: var(--lavender); border-color: var(--lavender); font-weight: 650; }
+.filter.is-active i { color: var(--ink); opacity: 0.68; }
+.filter-status { margin: 12px 4px 0; color: var(--muted-2); font-family: var(--pixel); font-size: 0.56rem; letter-spacing: 0.06em; text-transform: uppercase; }
+
+/* Grid */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(248px, 1fr)); gap: clamp(16px, 2.2vw, 26px); margin-top: 22px; }
+.tile { min-width: 0; }
+.tile-btn {
+  appearance: none; cursor: pointer; display: block; width: 100%; padding: 0; border: 0; background: none;
+  color: inherit; font: inherit; text-align: left; border-radius: 16px;
+}
+.tile-frame {
+  display: block; border-radius: 16px; overflow: hidden;
+  border: 1px solid rgba(201, 164, 255, 0.22);
+  box-shadow: 0 18px 44px rgba(0,0,0,.45), 0 0 0 0 rgba(183, 119, 255, 0);
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+  background: #0a0610;
+}
+.tile-frame img { display: block; width: 100%; height: auto; aspect-ratio: 5 / 7; object-fit: cover; }
+.tile-btn:hover .tile-frame, .tile-btn:focus-visible .tile-frame {
+  transform: translateY(-4px); border-color: rgba(228, 199, 255, 0.6);
+  box-shadow: 0 26px 60px rgba(0,0,0,.55), 0 0 34px rgba(183, 119, 255, 0.28);
+}
+.tile-btn:focus-visible { outline: 2px solid var(--mint); outline-offset: 4px; }
+.tile-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 9px; padding: 0 3px; font-family: var(--pixel); font-size: 0.56rem; letter-spacing: 0.05em; text-transform: uppercase; }
+.tile-no { color: var(--muted-2); }
+.rar { display: inline-flex; align-items: center; gap: 6px; font-family: var(--pixel); font-size: 0.56rem; letter-spacing: 0.05em; text-transform: uppercase; }
+.rar::before { content: ""; width: 7px; height: 7px; border-radius: 1px; background: currentColor; box-shadow: 0 0 8px currentColor; }
+.rar-gew { color: #c9bba7; }
+.rar-selten { color: #e8c46a; }
+.rar-episch { color: #c98bff; }
+.rar-legendaer { color: #ffd76a; }
+.empty { grid-column: 1 / -1; text-align: center; color: var(--muted); padding: 40px 0; }
+
+/* Dialog */
+.card-dialog {
+  width: min(1080px, 94vw); max-height: 92vh; padding: 0; border: 1px solid rgba(220, 187, 255, 0.34);
+  border-radius: 18px; background: linear-gradient(180deg, #1d1430, #120b1f); color: var(--text);
+  box-shadow: 0 40px 120px rgba(0,0,0,.7); overflow: auto;
+}
+.card-dialog::backdrop { background: rgba(6, 3, 12, 0.82); backdrop-filter: blur(4px); }
+.dlg-close {
+  position: sticky; top: 10px; margin: 10px 10px -52px auto; z-index: 5; display: flex; align-items: center; justify-content: center;
+  width: 40px; height: 40px; border-radius: 999px; border: 1px solid var(--line-strong);
+  background: rgba(12, 7, 22, 0.82); color: var(--text); font-size: 1.1rem; cursor: pointer;
+}
+.dlg-close:hover { background: rgba(183, 119, 255, 0.25); }
+.dlg-close:focus-visible { outline: 2px solid var(--mint); outline-offset: 3px; }
+.dlg-grid { display: grid; grid-template-columns: minmax(260px, 380px) minmax(0, 1fr); gap: clamp(18px, 3vw, 34px); padding: clamp(18px, 3vw, 32px); }
+.dlg-art { align-self: start; }
+.dlg-art img { display: block; width: 100%; height: auto; border-radius: 14px; box-shadow: 0 22px 60px rgba(0,0,0,.55); }
+.dlg-kicker { margin: 0; color: var(--purple-light); font-family: var(--pixel); font-size: 0.6rem; letter-spacing: 0.06em; text-transform: uppercase; }
+.dlg-title { margin: 8px 0 0; font-family: var(--pixel); font-size: clamp(1.25rem, 2.6vw, 1.7rem); line-height: 1.15; color: #fbf2e2; }
+.dlg-quote { margin: 16px 0 0; font-size: 1.08rem; line-height: 1.5; color: var(--lavender); font-style: italic; }
+.dlg-text { margin: 10px 0 0; color: var(--muted); }
+.dlg-block { margin-top: 16px; padding: 10px 14px; border: 1px solid rgba(199, 154, 75, .3); border-radius: 8px; background: rgba(255,255,255,.04); }
+.dlg-block h3 { margin: 0; color: var(--muted-2); font-family: var(--pixel); font-size: 0.56rem; font-weight: 400; letter-spacing: 0.08em; text-transform: uppercase; }
+.dlg-block p { margin: 5px 0 0; color: #f2dfb4; }
+.dlg-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 16px; }
+.dlg-fact { border: 1px solid rgba(199, 154, 75, .42); border-radius: 8px; padding: 7px 10px 8px; background: rgba(16, 7, 26, .55); }
+.dlg-fact .k { color: var(--muted-2); font-family: var(--pixel); font-size: 0.5rem; letter-spacing: 0.05em; text-transform: uppercase; }
+.dlg-fact .v { margin-top: 3px; color: #f3e4c6; font-size: 1.02rem; }
+.dlg-source { margin: 16px 0 0; color: var(--muted-2); font-size: 0.76rem; line-height: 1.45; }
+
+/* Footer */
+footer { margin-top: clamp(36px, 5vw, 56px); text-align: center; color: var(--muted-2); font-size: 0.82rem; }
+footer .pixel-rule { margin-bottom: 14px; }
+.foot-link {
+  display: inline-flex; align-items: center; gap: 9px; padding: 9px 16px; margin-bottom: 14px;
+  color: var(--mint); border: 1px solid rgba(140, 240, 207, 0.28); border-radius: 999px;
+  text-decoration: none; font-weight: 650; font-size: 0.86rem; background: rgba(80, 204, 166, 0.07);
+}
+.foot-link:hover { background: rgba(80, 204, 166, 0.16); }
+.foot-sig { font-family: var(--pixel); font-size: 0.56rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+@media (max-width: 760px) {
+  .dlg-grid { grid-template-columns: 1fr; }
+  .dlg-art { max-width: 320px; margin: 0 auto; }
+  .filter-label { width: 100%; }
+}
+</style>
+</head>
+<body>
+  <div class="sky" aria-hidden="true"></div>
+  <div class="page">
+    <header class="hero">
+      <div class="platform"><span class="orb" aria-hidden="true"></span>SAMMELKARTEN · SERIE I</div>
+      <div class="brand">
+        <div class="icon-frame"><img src="icon.png" width="64" height="64" alt="Purple Hearts Pixel-Herz-Logo"></div>
+        <h1>Sammelkarten</h1>
+      </div>
+      <p class="tagline"><strong>Die Gründerzeit.</strong> Sechzehn Karten über Spieler, Bauwerke, Ereignisse und kleine Geschichten aus den ersten Wochen von Purple Hearts.</p>
+      <div class="series-line">
+        <span>Serie I · Die Gründerzeit</span>
+        <span>16 Karten</span>
+        <span>Auflage 1–25</span>
+        <span>2026</span>
+      </div>
+    </header>
+
+    <div class="pixel-rule" aria-hidden="true">✦ &nbsp;Sammelalbum&nbsp; ✦</div>
+
+    <section class="filters" aria-label="Karten filtern">
+      <div class="filter-row" role="group" aria-label="Nach Typ filtern">
+        <span class="filter-label">Typ</span>
+        <button type="button" class="filter is-active" data-filter="kind" data-value="all">Alle <i>16</i></button>
+        <button type="button" class="filter" data-filter="kind" data-value="charakter">Charaktere <i>9</i></button>
+        <button type="button" class="filter" data-filter="kind" data-value="welt">Welt &amp; Geschichten <i>7</i></button>
+      </div>
+      <div class="filter-row" role="group" aria-label="Nach Seltenheit filtern">
+        <span class="filter-label">Seltenheit</span>
+        <button type="button" class="filter is-active" data-filter="rarity" data-value="all">Alle <i>16</i></button>
+        
+        <button type="button" class="filter" data-filter="rarity" data-value="Gewöhnlich">Gewöhnlich <i>2</i></button>
+        
+        <button type="button" class="filter" data-filter="rarity" data-value="Selten">Selten <i>3</i></button>
+        
+        <button type="button" class="filter" data-filter="rarity" data-value="Episch">Episch <i>10</i></button>
+        
+        <button type="button" class="filter" data-filter="rarity" data-value="Legendär">Legendär <i>1</i></button>
+        
+      </div>
+      <p class="filter-status" id="filter-status" role="status" aria-live="polite">Alle 16 Karten werden angezeigt</p>
+    </section>
+
+    <main>
+      <div class="grid" id="grid">
+        
+        <article class="tile" data-kind="charakter" data-rarity="Episch" data-id="S1-001">
+          <button type="button" class="tile-btn" aria-label="Karte S1-001 öffnen: gumgum888, Charakterkarte, Episch, Auflage 3">
+            <span class="tile-frame"><img src="assets/cards/S1-001.webp" width="750" height="1050" alt="Sammelkarte gumgum888 (S1-001)"></span>
+            <span class="tile-meta"><span class="tile-no">S1-001 · Auflage 3</span><span class="rar rar-episch">Episch</span></span>
+          </button>
+        </article>
+        
+        <article class="tile" data-kind="charakter" data-rarity="Episch" data-id="S1-002">
+          <button type="button" class="tile-btn" aria-label="Karte S1-002 öffnen: MartysiasOlive, Charakterkarte, Episch, Auflage 3">
+            <span class="tile-frame"><img src="assets/cards/S1-002.webp" width="750" height="1050" alt="Sammelkarte MartysiasOlive (S1-002)"></span>
+            <span class="tile-meta"><span class="tile-no">S1-002 · Auflage 3</span><span class="rar rar-episch">Episch</span></span>
+          </button>
+        </article>
+        
+        <article class="tile" data-kind="charakter" data-rarity="Episch" data-id="S1-003">
+          <button type="button" class="tile-btn" aria-label="Karte S1-003 öffnen: D4b3y, Charakterkarte, Episch, Auflage 3">
+            <span class="tile-frame"><img src="assets/cards/S1-003.webp" width="750" height="1050" alt="Sammelkarte D4b3y (S1-003)"></span>
+            <span class="tile-meta"><span class="tile-no">S1-003 · Auflage 3</span><span class="rar rar-episch">Episch</span></span>
+          </button>
+        </article>
+        
+        <article class="tile" data-kind="charakter" data-rarity="Episch" data-id="S1-004">
+          <button type="button" class="tile-btn" aria-label="Karte S1-004 öffnen: Aqu3man, Charakterkarte, Episch, Auflage 3">
+            <span class="tile-frame"><img src="assets/cards/S1-004.webp" width="750" height="1050" alt="Sammelkarte Aqu3man (S1-004)"></span>
+            <span class="tile-meta"><span class="tile-no">S1-004 · Auflage 3</span><span class="rar rar-episch">Episch</span></span>
+          </button>
+        </article>
+        
+        <article class="tile" data-kind="charakter" data-rarity="Episch" data-id="S1-005">
+          <button type="button" class="tile-btn" aria-label="Karte S1-005 öffnen: spongebuild, Charakterkarte, Episch, Auflage 3">
+            <span class="tile-frame"><img src="assets/cards/S1-005.webp" width="750" height="1050" alt="Sammelkarte spongebuild (S1-005)"></span>
+            <span class="tile-meta"><span class="tile-no">S1-005 · Auflage 3</span><span class="rar rar-episch">Episch</span></span>
+          </button>
+        </article>
+        
+        <article class="tile" data-kind="charakter" data-rarity="Episch" data-id="S1-006">
+          <button type="button" class="tile-btn" aria-label="Karte S1-006 öffnen: Fluffybaerchen, Charakterkarte, Episch, Auflage 3">
+            <span class="tile-frame"><img src="assets/cards/S1-006.webp" width="750" height="1050" alt="Sammelkarte Fluffybaerchen (S1-006)"></span>
+            <span class="tile-meta"><span class="tile-no">S1-006 · Auflage 3</span><span class="rar rar-episch">Episch</span></span>
+          </button>
+        </article>
+        
+        <article class="tile" data-kind="charakter" data-rarity="Episch" data-id="S1-007">
+          <button type="button" class="tile-btn" aria-label="Karte S1-007 öffnen: PJosy77, Charakterkarte, Episch, Auflage 3">
+            <span class="tile-frame"><img src="assets/cards/S1-007.webp" width="750" height="1050" alt="Sammelkarte PJosy77 (S1-007)"></span>
+            <span class="tile-meta"><span class="tile-no">S1-007 · Auflage 3</span><span class="rar rar-episch">Episch</span></span>
+          </button>
+        </article>
+        
+        <article class="tile" data-kind="charakter" data-rarity="Episch" data-id="S1-008">
+          <button type="button" class="tile-btn" aria-label="Karte S1-008 öffnen: Cubizz, Charakterkarte, Episch, Auflage 3">
+            <span class="tile-frame"><img src="assets/cards/S1-008.webp" width="750" height="1050" alt="Sammelkarte Cubizz (S1-008)"></span>
+            <span class="tile-meta"><span class="tile-no">S1-008 · Auflage 3</span><span class="rar rar-episch">Episch</span></span>
+          </button>
+        </article>
+        
+        <article class="tile" data-kind="charakter" data-rarity="Episch" data-id="S1-009">
+          <button type="button" class="tile-btn" aria-label="Karte S1-009 öffnen: xXFE4RXx, Charakterkarte, Episch, Auflage 3">
+            <span class="tile-frame"><img src="assets/cards/S1-009.webp" width="750" height="1050" alt="Sammelkarte xXFE4RXx (S1-009)"></span>
+            <span class="tile-meta"><span class="tile-no">S1-009 · Auflage 3</span><span class="rar rar-episch">Episch</span></span>
+          </button>
+        </article>
+        
+        <article class="tile" data-kind="welt" data-rarity="Selten" data-id="S1-010">
+          <button type="button" class="tile-btn" aria-label="Karte S1-010 öffnen: DIE BRÜCKE, Bauwerkskarte, Selten, Auflage 10">
+            <span class="tile-frame"><img src="assets/cards/S1-010.webp" width="750" height="1050" alt="Sammelkarte DIE BRÜCKE (S1-010)"></span>
+            <span class="tile-meta"><span class="tile-no">S1-010 · Auflage 10</span><span class="rar rar-selten">Selten</span></span>
+          </button>
+        </article>
+        
+        <article class="tile" data-kind="welt" data-rarity="Selten" data-id="S1-011">
+          <button type="button" class="tile-btn" aria-label="Karte S1-011 öffnen: DER WEIHNACHTSBAUM, Ereigniskarte, Selten, Auflage 10">
+            <span class="tile-frame"><img src="assets/cards/S1-011.webp" width="750" height="1050" alt="Sammelkarte DER WEIHNACHTSBAUM (S1-011)"></span>
+            <span class="tile-meta"><span class="tile-no">S1-011 · Auflage 10</span><span class="rar rar-selten">Selten</span></span>
+          </button>
+        </article>
+        
+        <article class="tile" data-kind="welt" data-rarity="Gewöhnlich" data-id="S1-012">
+          <button type="button" class="tile-btn" aria-label="Karte S1-012 öffnen: SCHNECKBERT, Begleiterkarte, Gewöhnlich, Auflage 25">
+            <span class="tile-frame"><img src="assets/cards/S1-012.webp" width="750" height="1050" alt="Sammelkarte SCHNECKBERT (S1-012)"></span>
+            <span class="tile-meta"><span class="tile-no">S1-012 · Auflage 25</span><span class="rar rar-gew">Gewöhnlich</span></span>
+          </button>
+        </article>
+        
+        <article class="tile" data-kind="welt" data-rarity="Gewöhnlich" data-id="S1-013">
+          <button type="button" class="tile-btn" aria-label="Karte S1-013 öffnen: DULLI?, Kuriositätenkarte, Gewöhnlich, Auflage 25">
+            <span class="tile-frame"><img src="assets/cards/S1-013.webp" width="750" height="1050" alt="Sammelkarte DULLI? (S1-013)"></span>
+            <span class="tile-meta"><span class="tile-no">S1-013 · Auflage 25</span><span class="rar rar-gew">Gewöhnlich</span></span>
+          </button>
+        </article>
+        
+        <article class="tile" data-kind="welt" data-rarity="Episch" data-id="S1-014">
+          <button type="button" class="tile-btn" aria-label="Karte S1-014 öffnen: DER RITUALKREIS, Entdeckungskarte, Episch, Auflage 3">
+            <span class="tile-frame"><img src="assets/cards/S1-014.webp" width="750" height="1050" alt="Sammelkarte DER RITUALKREIS (S1-014)"></span>
+            <span class="tile-meta"><span class="tile-no">S1-014 · Auflage 3</span><span class="rar rar-episch">Episch</span></span>
+          </button>
+        </article>
+        
+        <article class="tile" data-kind="welt" data-rarity="Selten" data-id="S1-015">
+          <button type="button" class="tile-btn" aria-label="Karte S1-015 öffnen: DIE NACHTWACHE, Geschichtskarte, Selten, Auflage 10">
+            <span class="tile-frame"><img src="assets/cards/S1-015.webp" width="750" height="1050" alt="Sammelkarte DIE NACHTWACHE (S1-015)"></span>
+            <span class="tile-meta"><span class="tile-no">S1-015 · Auflage 10</span><span class="rar rar-selten">Selten</span></span>
+          </button>
+        </article>
+        
+        <article class="tile" data-kind="welt" data-rarity="Legendär" data-id="S1-016">
+          <button type="button" class="tile-btn" aria-label="Karte S1-016 öffnen: DIE MAGIE VON MALUM, Legendäre Karte, Legendär, Auflage 1">
+            <span class="tile-frame"><img src="assets/cards/S1-016.webp" width="750" height="1050" alt="Sammelkarte DIE MAGIE VON MALUM (S1-016)"></span>
+            <span class="tile-meta"><span class="tile-no">S1-016 · Auflage 1</span><span class="rar rar-legendaer">Legendär</span></span>
+          </button>
+        </article>
+        
+        <p class="empty" id="empty-note" hidden>Keine Karten mit dieser Auswahl.</p>
+      </div>
+    </main>
+
+    <footer>
+      <div class="pixel-rule" aria-hidden="true">✦</div>
+      <a class="foot-link" href="https://vegasaristokrat.github.io/purple-hearts-join/">← Zurück zum Lagerfeuer</a>
+      <div class="foot-sig">Purple Hearts · Sammelkarten · Serie I · Die Gründerzeit · 2026</div>
+      <p>Karten anklicken für Rollen, Zitat und Statistiken. Stand: 23.12.2026.</p>
+    </footer>
+  </div>
+
+  <dialog class="card-dialog" id="card-dialog" aria-labelledby="dlg-title">
+    <button type="button" class="dlg-close" id="dlg-close" aria-label="Karte schließen">✕</button>
+    <div class="dlg-grid">
+      <div class="dlg-art"><img id="dlg-img" src="" alt=""></div>
+      <div class="dlg-info">
+        <p class="dlg-kicker" id="dlg-kicker"></p>
+        <h2 class="dlg-title" id="dlg-title"></h2>
+        <p class="dlg-quote" id="dlg-quote"></p>
+        <p class="dlg-text" id="dlg-text"></p>
+        <div class="dlg-block" id="dlg-roles" hidden>
+          <h3>Rollen</h3>
+          <p id="dlg-roles-v"></p>
+        </div>
+        <div class="dlg-facts" id="dlg-facts"></div>
+        <p class="dlg-source" id="dlg-source"></p>
+      </div>
+    </div>
+  </dialog>
+
+  <script type="application/json" id="card-data">[{"id": "S1-001", "number": "001", "title": "gumgum888", "type": "charakter", "type_label": "Charakterkarte", "kind": "charakter", "rarity": "Episch", "rarity_slug": "episch", "edition": 3, "quote": "„Schmied und Gelehrter – und Stammgast in der Statistik der Todesursachen.“", "text": "34 Stunden, 52 Quests, 2.396 abgebaute Blöcke. Bei 198 erlegten Mobs lief es eigentlich rund; die elf Tode verbucht er vermutlich unter Feldforschung.", "roles": ["Gelehrter", "Schmied"], "facts": [["Spielzeit", "34,0 h"], ["Quests", "52"], ["Fortschritte", "3.230"], ["Tode", "11"], ["Mobs erlegt", "198"], ["Blöcke abgebaut", "2.396"], ["Handwerk", "587"], ["Gelaufen", "46,9 km"]], "source_note": "Spielerstatistik-Snapshot 22.12.2026; Rollenwahl 19.12.2026."}, {"id": "S1-002", "number": "002", "title": "MartysiasOlive", "type": "charakter", "type_label": "Charakterkarte", "kind": "charakter", "rarity": "Episch", "rarity_slug": "episch", "edition": 3, "quote": "„Farmer, Förster und Priester – 55 Quests, vier Tode. Der Mann hat offensichtlich keine Zeit für gefährliche Hobbys.“", "text": "22,3 Stunden, 7.293 abgebaute Blöcke, 3.719 Handwerksstücke. Bei 80 erlegten Mobs hat er das Töten offenbar großzügig den anderen überlassen.", "roles": ["Farmer", "Förster", "Priester"], "facts": [["Spielzeit", "22,3 h"], ["Quests", "55"], ["Fortschritte", "3.781"], ["Tode", "4"], ["Mobs erlegt", "80"], ["Blöcke abgebaut", "7.293"], ["Handwerk", "3.719"], ["Gelaufen", "42,2 km"]], "source_note": "Spielerstatistik-Snapshot 22.12.2026; Rollenwahl 19.12.2026."}, {"id": "S1-003", "number": "003", "title": "D4b3y", "type": "charakter", "type_label": "Charakterkarte", "kind": "charakter", "rarity": "Episch", "rarity_slug": "episch", "edition": 3, "quote": "„Gandalf der Weiße, Nachtwache und Textildesigner: Wenn er nicht gerade Steine klopft, spinnt er offenbar Wolle.“", "text": "30,3 Stunden, 12.504 abgebaute Blöcke und 8.947 Handwerksstücke. Nur zwei Tode bei 427 erlegten Mobs – verdächtig effizient für jemanden, der drei Berufe gleichzeitig ausübt.", "roles": ["Schäfer / Textildesigner", "Gandalf der Weiße", "Nachtwache / Ritter"], "facts": [["Spielzeit", "30,3 h"], ["Quests", "34"], ["Fortschritte", "4.596"], ["Tode", "2"], ["Mobs erlegt", "427"], ["Blöcke abgebaut", "12.504"], ["Handwerk", "8.947"], ["Gelaufen", "49,0 km"]], "source_note": "Spielerstatistik-Snapshot 22.12.2026; Rollenwahl 19.12.2026."}, {"id": "S1-004", "number": "004", "title": "Aqu3man", "type": "charakter", "type_label": "Charakterkarte", "kind": "charakter", "rarity": "Episch", "rarity_slug": "episch", "edition": 3, "quote": "„Händler und Alchemist: kauft billig, braut teuer – und stirbt trotzdem siebenmal.“", "text": "14,4 Stunden, 6.198 Blöcke abgebaut, 136 Mobs erlegt. Für einen geschäftstüchtigen Händler sind sieben Tode eine erstaunlich schlechte Gewinnspanne.", "roles": ["Händler", "Alchemist"], "facts": [["Spielzeit", "14,4 h"], ["Quests", "27"], ["Fortschritte", "3.293"], ["Tode", "7"], ["Mobs erlegt", "136"], ["Blöcke abgebaut", "6.198"], ["Handwerk", "2.541"], ["Gelaufen", "17,8 km"]], "source_note": "Spielerstatistik-Snapshot 22.12.2026; Rollenwahl 19.12.2026."}, {"id": "S1-005", "number": "005", "title": "spongebuild", "type": "charakter", "type_label": "Charakterkarte", "kind": "charakter", "rarity": "Episch", "rarity_slug": "episch", "edition": 3, "quote": "„Priester, Gärtner und Dunkler Magier – drei Berufe, die sich am selben Beet um die Zuständigkeit streiten.“", "text": "19,4 Stunden, 635 erlegte Mobs, 30 Quests – und elf Tode. Bei diesem Berufs-Mix wundert man sich fast, dass die Statistik überhaupt noch mitkommt.", "roles": ["Priester", "Gärtner / Imker / Botaniker", "Dunkler Magier"], "facts": [["Spielzeit", "19,4 h"], ["Quests", "30"], ["Fortschritte", "3.868"], ["Tode", "11"], ["Mobs erlegt", "635"], ["Blöcke abgebaut", "4.785"], ["Handwerk", "3.910"], ["Gelaufen", "35,0 km"]], "source_note": "Spielerstatistik-Snapshot 22.12.2026; Rollenwahl 19.12.2026."}, {"id": "S1-006", "number": "006", "title": "Fluffybaerchen", "type": "charakter", "type_label": "Charakterkarte", "kind": "charakter", "rarity": "Episch", "rarity_slug": "episch", "edition": 3, "quote": "„Achtzehn Tode – der Dunkle Magier hat offenbar lieber an sich selbst experimentiert als an der Außenwelt.“", "text": "40 Quests und 4.814 Handwerksstücke sprechen für geschickte Hände. Die 18 Tode und nur 73 erlegte Mobs sprechen dafür, dass die Hände lieber bauen als kämpfen.", "roles": ["Dunkler Magier", "Architekt / Baumeister", "Förster"], "facts": [["Spielzeit", "18,7 h"], ["Quests", "40"], ["Fortschritte", "3.351"], ["Tode", "18"], ["Mobs erlegt", "73"], ["Blöcke abgebaut", "4.158"], ["Handwerk", "4.814"], ["Gelaufen", "34,9 km"]], "source_note": "Spielerstatistik-Snapshot 22.12.2026; Rollenwahl 19.12.2026."}, {"id": "S1-007", "number": "007", "title": "PJosy77", "type": "charakter", "type_label": "Charakterkarte", "kind": "charakter", "rarity": "Episch", "rarity_slug": "episch", "edition": 3, "quote": "„Bringt die Siedlung zum Lachen – und erledigt die Monster, während alle noch lächeln.“", "text": "21,4 Stunden, 6.938 abgebaute Blöcke und 602 erlegte Mobs. Für den Hofnarren ist das eine erstaunlich blutige Bilanz; die Questtafel hat mit 21 Quests offenbar weniger abbekommen.", "roles": ["Hofnarr", "Pferdemädchen / Ponyhof"], "facts": [["Spielzeit", "21,4 h"], ["Quests", "21"], ["Fortschritte", "3.803"], ["Tode", "8"], ["Mobs erlegt", "602"], ["Blöcke abgebaut", "6.938"], ["Handwerk", "3.508"], ["Gelaufen", "35,5 km"]], "source_note": "Spielerstatistik-Snapshot 22.12.2026; Rollenwahl 19.12.2026."}, {"id": "S1-008", "number": "008", "title": "Cubizz", "type": "charakter", "type_label": "Charakterkarte", "kind": "charakter", "rarity": "Episch", "rarity_slug": "episch", "edition": 3, "quote": "„Bürgermeister und Richter, 0,8 Stunden, neun Blöcke – das nenne ich legislative Zurückhaltung.“", "text": "Sieben Quests, 173 Fortschritte, 0,5 km gelaufen. Null Tode, null Kills, neun abgebaute Blöcke: Er regiert, ohne sich die Hände schmutzig zu machen.", "roles": ["Bürgermeister", "Richter"], "facts": [["Spielzeit", "0,8 h"], ["Quests", "7"], ["Fortschritte", "173"], ["Tode", "0"], ["Mobs erlegt", "0"], ["Blöcke abgebaut", "9"], ["Handwerk", "0"], ["Gelaufen", "0,5 km"]], "source_note": "Spielerstatistik-Snapshot 22.12.2026; Rollenwahl 19.12.2026."}, {"id": "S1-009", "number": "009", "title": "xXFE4RXx", "type": "charakter", "type_label": "Charakterkarte", "kind": "charakter", "rarity": "Episch", "rarity_slug": "episch", "edition": 3, "quote": "„Gastwirt und Fischer: fünf Tode – vermutlich an der eigenen Braukunst.“", "text": "15,9 Stunden, 33 Quests, 6.175 Handwerksstücke und 183 erlegte Mobs. Der Hafenbauer liefert pünktlich; der Gastwirt mischt noch.", "roles": ["Gastwirt", "Fischer / Hafenbauer"], "facts": [["Spielzeit", "15,9 h"], ["Quests", "33"], ["Fortschritte", "3.396"], ["Tode", "5"], ["Mobs erlegt", "183"], ["Blöcke abgebaut", "3.284"], ["Handwerk", "6.175"], ["Gelaufen", "33,4 km"]], "source_note": "Spielerstatistik-Snapshot 22.12.2026; Rollenwahl 19.12.2026/21.12.2026."}, {"id": "S1-010", "number": "010", "title": "DIE BRÜCKE", "type": "bauwerk", "type_label": "Bauwerkskarte", "kind": "welt", "rarity": "Selten", "rarity_slug": "selten", "edition": 10, "quote": "„Zwei Ufer, ein Problem – und jemand hat es gelöst.“", "text": "Befestigter Übergang mit Steinsockeln, Holzdächern und Treppe. Zwei freie Fotobelege halten den Bestand fest; der Bauherr steht noch nicht in der Chronik.", "roles": [], "facts": [["Fotobeleg", "22.12.2026"], ["Fotograf", "xXFE4RXx"], ["Belege", "2 Fotos"]], "source_note": "v4_places 'Brücke' (belegt); Fotos d7101aae (xXFE4RXx) und b004e0bd (D4b3y), beide frei."}, {"id": "S1-011", "number": "011", "title": "DER WEIHNACHTSBAUM", "type": "ereignis", "type_label": "Ereigniskarte", "kind": "welt", "rarity": "Selten", "rarity_slug": "selten", "edition": 10, "quote": "„Ein Baum, ein Stern, ein großes rosa Geschenk.“", "text": "Geschmückter Weihnachtsbaum mit Stern, Schriftzug und Geschenken. Zwei freie Fotos halten ihn fest – einmal bei Nacht, einmal im letzten Licht.", "roles": [], "facts": [["Fotobeleg", "21.12.2026"], ["Fotograf", "spongebuild"], ["Motiv", "Baum & Geschenke"]], "source_note": "v4_places 'Weihnachtsbaum' (belegt); Fotos d54cdd31 (spongebuild) und f04d9a9b (gumgum888), beide frei."}, {"id": "S1-012", "number": "012", "title": "SCHNECKBERT", "type": "begleiter", "type_label": "Begleiterkarte", "kind": "welt", "rarity": "Gewöhnlich", "rarity_slug": "gew", "edition": 25, "quote": "„Der langsamste Bewohner von Purple Hearts.“", "text": "Nahaufnahme einer Schnecke mit braunem Spiralgehäuse auf Gras. Fotografiert von spongebuild, die sich offenbar nicht erschrecken ließ.", "roles": [], "facts": [["Fotobeleg", "21.12.2026"], ["Fotograf", "spongebuild"], ["Belege", "1 Foto"]], "source_note": "Freies Foto 3f5e4d25 (spongebuild), Bildzeile 'Schneckbert', 21.12.2026."}, {"id": "S1-013", "number": "013", "title": "DULLI?", "type": "kuriositaet", "type_label": "Kuriositätenkarte", "kind": "welt", "rarity": "Gewöhnlich", "rarity_slug": "gew", "edition": 25, "quote": "„Ein Schild. Ein Dorfbewohner. Mehr Fragen als Antworten.“", "text": "Holzschild zwischen Bäumen mit dem Hinweis auf einen Dorfbewohner, der auf Heilung wartet. Wer Dulli ist, bleibt offen.", "roles": [], "facts": [["Fotobeleg", "21.12.2026"], ["Fotograf", "gumgum888"], ["Status", "ungelöst"]], "source_note": "Freies Foto e69ab772 (gumgum888), Bildzeile 'Dulli?', 21.12.2026."}, {"id": "S1-014", "number": "014", "title": "DER RITUALKREIS", "type": "entdeckung", "type_label": "Entdeckungskarte", "kind": "welt", "rarity": "Episch", "rarity_slug": "episch", "edition": 3, "quote": "„Helle Steine, ein Kreis, Blüten im Wald.“", "text": "Helle Steinfläche mit niedriger Einfassung und Blüten in einer Waldlichtung. Art, Herkunft und Urheber sind ungeklärt – die Chronik schweigt dazu.", "roles": [], "facts": [["Fotobeleg", "21.12.2026"], ["Fotograf", "spongebuild"], ["Rätsel", "ungelöst"]], "source_note": "v4_places 'Ritualkreis' (kandidat); freies Foto 8be87c7f (spongebuild), 21.12.2026."}, {"id": "S1-015", "number": "015", "title": "DIE NACHTWACHE", "type": "geschichte", "type_label": "Geschichtskarte", "kind": "welt", "rarity": "Selten", "rarity_slug": "selten", "edition": 10, "quote": "„Hier hält jemand Wache, wenn alle anderen schlafen.“", "text": "Gebäude mit Hof, Mauer und Wachturm hinter blauen Blumen. Freie Fotos und Questbuch-Häkchen belegen den Fortschritt; ein Bauabschluss ist noch nicht verzeichnet.", "roles": [], "facts": [["Fotobeleg", "20.12.2026"], ["Fotograf", "gumgum888"], ["Rolle", "Nachtwache"]], "source_note": "v4_places 'Nachtwache' (belegt); freie Fotos a5422ddc und 04611ea6 (gumgum888), 20.12.2026."}, {"id": "S1-016", "number": "016", "title": "DIE MAGIE VON MALUM", "type": "legendaer", "type_label": "Legendäre Karte", "kind": "welt", "rarity": "Legendär", "rarity_slug": "legendaer", "edition": 1, "quote": "„Ein Block, der leuchtete, als wäre er nicht von dieser Welt.“", "text": "Bunt leuchtender Block auf einer dunklen Holzplattform zwischen Figuren und Lichtquellen. Fotografiert von spongebuild am 22.12.2026.", "roles": [], "facts": [["Fotobeleg", "22.12.2026"], ["Fotograf", "spongebuild"], ["Seltenheit", "Legendär"]], "source_note": "Freies Foto 55ba646d (spongebuild), Bildzeile 'Die Magie von Malum', 22.12.2026."}]</script>
+  <script>
+    (function () {
+      var cards = JSON.parse(document.getElementById('card-data').textContent);
+      var byId = {};
+      cards.forEach(function (c) { byId[c.id] = c; });
+
+      var dialog = document.getElementById('card-dialog');
+      var img = document.getElementById('dlg-img');
+      var kicker = document.getElementById('dlg-kicker');
+      var title = document.getElementById('dlg-title');
+      var quote = document.getElementById('dlg-quote');
+      var text = document.getElementById('dlg-text');
+      var roles = document.getElementById('dlg-roles');
+      var rolesV = document.getElementById('dlg-roles-v');
+      var facts = document.getElementById('dlg-facts');
+      var source = document.getElementById('dlg-source');
+
+      function clear(node) { while (node.firstChild) node.removeChild(node.firstChild); }
+
+      function openCard(id) {
+        var c = byId[id];
+        if (!c) return;
+        img.src = 'assets/cards/' + c.id + '.webp';
+        img.alt = 'Sammelkarte ' + c.title + ' (' + c.id + ')';
+        kicker.textContent = c.id + ' · ' + c.type_label + ' · ' + c.rarity + ' · Auflage ' + c.edition;
+        title.textContent = c.title;
+        quote.textContent = c.quote;
+        text.textContent = c.text;
+        if (c.roles && c.roles.length) {
+          roles.hidden = false;
+          rolesV.textContent = c.roles.join(' · ');
+        } else {
+          roles.hidden = true;
+          rolesV.textContent = '';
+        }
+        clear(facts);
+        (c.facts || []).forEach(function (pair) {
+          var box = document.createElement('div');
+          box.className = 'dlg-fact';
+          var k = document.createElement('div');
+          k.className = 'k'; k.textContent = pair[0];
+          var v = document.createElement('div');
+          v.className = 'v'; v.textContent = pair[1];
+          box.appendChild(k); box.appendChild(v); facts.appendChild(box);
+        });
+        source.textContent = c.source_note ? 'Belege: ' + c.source_note : '';
+        document.body.classList.add('modal-open');
+        if (dialog.showModal) dialog.showModal(); else dialog.setAttribute('open', '');
+      }
+
+      function closeCard() {
+        document.body.classList.remove('modal-open');
+        if (dialog.close) dialog.close(); else dialog.removeAttribute('open');
+      }
+
+      document.getElementById('grid').addEventListener('click', function (e) {
+        var btn = e.target.closest('.tile-btn');
+        if (!btn) return;
+        var tile = btn.closest('.tile');
+        if (tile) openCard(tile.getAttribute('data-id'));
+      });
+      document.getElementById('dlg-close').addEventListener('click', closeCard);
+      dialog.addEventListener('click', function (e) { if (e.target === dialog) closeCard(); });
+      dialog.addEventListener('close', function () { document.body.classList.remove('modal-open'); });
+
+      var state = { kind: 'all', rarity: 'all' };
+      var tiles = Array.prototype.slice.call(document.querySelectorAll('.tile'));
+      var status = document.getElementById('filter-status');
+      var empty = document.getElementById('empty-note');
+
+      function applyFilters() {
+        var shown = 0;
+        tiles.forEach(function (t) {
+          var okKind = state.kind === 'all' || t.getAttribute('data-kind') === state.kind;
+          var okRarity = state.rarity === 'all' || t.getAttribute('data-rarity') === state.rarity;
+          var visible = okKind && okRarity;
+          t.hidden = !visible;
+          if (visible) shown += 1;
+        });
+        empty.hidden = shown !== 0;
+        if (shown === cards.length) status.textContent = 'Alle ' + cards.length + ' Karten werden angezeigt';
+        else status.textContent = shown + ' von ' + cards.length + ' Karten werden angezeigt';
+      }
+
+      Array.prototype.forEach.call(document.querySelectorAll('.filter'), function (btn) {
+        btn.addEventListener('click', function () {
+          var group = btn.getAttribute('data-filter');
+          state[group] = btn.getAttribute('data-value');
+          Array.prototype.forEach.call(document.querySelectorAll('.filter[data-filter="' + group + '"]'), function (b) {
+            b.classList.toggle('is-active', b === btn);
+            b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+          });
+          applyFilters();
+        });
+      });
+    }());
+  </script>
+</body>
+</html>
